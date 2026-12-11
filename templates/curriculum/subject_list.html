@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+
+{% block title %}Subjects — StudyPlanner{% endblock %}
+
+{% block content %}
+<div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+  <div>
+    <h1 class="text-2xl font-semibold text-slate-900">Your Subjects</h1>
+    <p class="mt-1 text-sm text-slate-600">Add your subjects, exam dates, and syllabus topics to track mastery.</p>
+  </div>
+  <a href="{% url 'curriculum:subject_create' %}" class="inline-flex items-center justify-center rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+    + New subject
+  </a>
+</div>
+
+{% if subjects %}
+  <div class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+    {% for subject in subjects %}
+      <a href="{% url 'curriculum:subject_detail' subject.id %}" class="group rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition hover:border-indigo-300 hover:shadow">
+        <div class="flex items-start justify-between gap-2">
+          <h2 class="text-lg font-semibold text-slate-900 group-hover:text-indigo-600">{{ subject.name }}</h2>
+          <span class="rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-medium text-slate-700">
+            {{ subject.topics.count }} topic{{ subject.topics.count|pluralize }}
+          </span>
+        </div>
+        <p class="mt-3 text-sm text-slate-600">
+          {% if subject.exam_date %}
+            Exam date: <span class="font-medium text-slate-800">{{ subject.exam_date }}</span>
+          {% else %}
+            Exam date not set
+          {% endif %}
+        </p>
+      </a>
+    {% endfor %}
+  </div>
+{% else %}
+  <div class="mt-8 rounded-2xl border border-dashed border-slate-300 bg-white p-10 text-center">
+    <h2 class="text-base font-semibold text-slate-900">No subjects yet</h2>
+    <p class="mt-1 text-sm text-slate-600">Create your first subject and add at least 3 topics to get started.</p>
+    <a href="{% url 'curriculum:subject_create' %}" class="mt-4 inline-flex items-center rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-700">
+      Create first subject
+    </a>
+  </div>
+{% endif %}
+{% endblock %}

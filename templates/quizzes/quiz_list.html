@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+
+{% block title %}Quizzes — StudyPlanner{% endblock %}
+
+{% block content %}
+<div class="grid gap-6 lg:grid-cols-3">
+  <section class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+    <h1 class="text-xl font-semibold text-slate-900">Start a Quiz</h1>
+    <p class="mt-1 text-sm text-slate-600">Diagnose gaps across all topics or customize your session.</p>
+
+    {% if subjects %}
+      <form method="post" action="{% url 'quizzes:quiz_start' %}" class="mt-5 space-y-4">
+        {% csrf_token %}
+        <div>
+          <label for="{{ form.subject.id_for_label }}" class="block text-sm font-medium text-slate-700">Subject</label>
+          {{ form.subject }}
+        </div>
+        <div>
+          <label for="{{ form.quiz_type.id_for_label }}" class="block text-sm font-medium text-slate-700">Quiz type</label>
+          {{ form.quiz_type }}
+        </div>
+        <div>
+          <label for="{{ form.length.id_for_label }}" class="block text-sm font-medium text-slate-700">Questions (1–50)</label>
+          {{ form.length }}
+        </div>
+        <div>
+          <span class="block text-sm font-medium text-slate-700">Topics (for Custom quiz)</span>
+          <div class="mt-1 max-h-40 space-y-1 overflow-y-auto rounded-lg border border-slate-200 p-2.5 text-sm">
+            {{ form.topics }}
+          </div>
+        </div>
+        <button type="submit" class="w-full rounded-lg bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+          Start quiz
+        </button>
+      </form>
+    {% else %}
+      <p class="mt-4 text-sm text-slate-600">
+        Create a subject and topics first to start taking quizzes.
+      </p>
+      <a href="{% url 'curriculum:subject_create' %}" class="mt-4 inline-flex items-center rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-700">
+        Create subject
+      </a>
+    {% endif %}
+  </section>
+
+  <section class="lg:col-span-2 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+    <h2 class="text-xl font-semibold text-slate-900">Recent Quizzes</h2>
+    {% if quizzes %}
+      <ul class="mt-4 divide-y divide-slate-200">
+        {% for quiz in quizzes %}
+          <li class="flex flex-col gap-3 py-4 sm:flex-row sm:items-center sm:justify-between">
+            <div>
+              <p class="font-medium text-slate-900">
+                {{ quiz.subject.name }} · {{ quiz.get_type_display }} Quiz
+              </p>
+              <p class="mt-0.5 text-xs text-slate-500">
+                Started {{ quiz.started_at|date:"M j, Y H:i" }} ·
+                Status: <span class="font-medium text-slate-700">{{ quiz.get_status_display }}</span>
+              </p>
+            </div>
+            <div class="flex items-center gap-3">
+              {% if quiz.status == "completed" %}
+                <span class="rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-800">
+                  Score: {{ quiz.score|floatformat:1 }}%
+                </span>
+                <a href="{% url 'quizzes:quiz_results' quiz.id %}" class="rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50">
+                  View results
+                </a>
+              {% else %}
+                <a href="{% url 'quizzes:quiz_take' quiz.id %}" class="rounded-lg bg-indigo-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-indigo-700">
+                  Resume
+                </a>
+              {% endif %}
+            </div>
+          </li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <p class="mt-4 text-sm text-slate-600">No quizzes taken yet. Launch a diagnostic quiz on the left!</p>
+    {% endif %}
+  </section>
+</div>
+{% endblock %}

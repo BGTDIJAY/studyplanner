@@ -1,0 +1,175 @@
+{
+  "Kinematics": [
+    {
+      "text": "A car accelerates uniformly from rest at 4 m/s^2 for 5 seconds. What is its final velocity?",
+      "options": ["10 m/s", "20 m/s", "25 m/s", "40 m/s"],
+      "correct_index": 1,
+      "difficulty": "easy",
+      "concept_tag": "uniform_acceleration",
+      "explanation": "Using v = u + at with u = 0, a = 4 m/s^2, t = 5 s gives v = 20 m/s."
+    },
+    {
+      "text": "What does the area under a velocity-time graph represent?",
+      "options": ["Acceleration", "Displacement", "Jerk", "Momentum"],
+      "correct_index": 1,
+      "difficulty": "easy",
+      "concept_tag": "velocity_time_graphs",
+      "explanation": "Integrating velocity over time yields displacement."
+    },
+    {
+      "text": "A projectile is launched at 30 degrees above horizontal with speed 20 m/s (g = 10 m/s^2). What is its time of flight on level ground?",
+      "options": ["1.0 s", "2.0 s", "3.46 s", "4.0 s"],
+      "correct_index": 1,
+      "difficulty": "medium",
+      "concept_tag": "projectile_motion",
+      "explanation": "T = 2*u*sin(theta)/g = 2 * 20 * 0.5 / 10 = 2.0 s."
+    },
+    {
+      "text": "If displacement x(t) = 3t^2 - 4t + 5 meters, what is the instantaneous acceleration at t = 2 s?",
+      "options": ["3 m/s^2", "6 m/s^2", "8 m/s^2", "12 m/s^2"],
+      "correct_index": 1,
+      "difficulty": "medium",
+      "concept_tag": "calculus_kinematics",
+      "explanation": "v(t) = dx/dt = 6t - 4 and a(t) = dv/dt = 6 m/s^2 (constant)."
+    },
+    {
+      "text": "Two trains move toward each other at 15 m/s and 25 m/s starting 400 m apart. When do they meet?",
+      "options": ["8 s", "10 s", "16 s", "20 s"],
+      "correct_index": 1,
+      "difficulty": "hard",
+      "concept_tag": "relative_velocity",
+      "explanation": "Relative speed is 15 + 25 = 40 m/s, so t = 400 / 40 = 10 s."
+    }
+  ],
+  "Laws of Motion": [
+    {
+      "text": "A net force of 24 N acts on a 6 kg block. What is its acceleration?",
+      "options": ["2 m/s^2", "4 m/s^2", "6 m/s^2", "144 m/s^2"],
+      "correct_index": 1,
+      "difficulty": "easy",
+      "concept_tag": "newtons_second_law",
+      "explanation": "By F = ma, a = F / m = 24 / 6 = 4 m/s^2."
+    },
+    {
+      "text": "Which property of a body directly measures its inertia?",
+      "options": ["Velocity", "Weight", "Mass", "Volume"],
+      "correct_index": 2,
+      "difficulty": "easy",
+      "concept_tag": "inertia",
+      "explanation": "Mass is the quantitative measure of a body's resistance to changes in motion."
+    },
+    {
+      "text": "A 10 kg block rests on a horizontal surface with static friction coefficient 0.4 (g = 10 m/s^2). What is the maximum static friction force?",
+      "options": ["4 N", "25 N", "40 N", "100 N"],
+      "correct_index": 2,
+      "difficulty": "medium",
+      "concept_tag": "static_friction",
+      "explanation": "f_max = mu_s * N = 0.4 * (10 * 10) = 40 N."
+    },
+    {
+      "text": "Blocks of 2 kg and 3 kg are connected on a frictionless table and pulled with 20 N on the 3 kg block. What is the tension between them?",
+      "options": ["4 N", "8 N", "12 N", "20 N"],
+      "correct_index": 1,
+      "difficulty": "medium",
+      "concept_tag": "connected_bodies",
+      "explanation": "System acceleration a = 20 / (2 + 3) = 4 m/s^2. Tension pulls the 2 kg block: T = 2 * 4 = 8 N."
+    },
+    {
+      "text": "A 5 kg mass slides down a frictionless 30-degree incline (g = 10 m/s^2). What is its acceleration along the incline?",
+      "options": ["2.5 m/s^2", "5.0 m/s^2", "8.66 m/s^2", "10.0 m/s^2"],
+      "correct_index": 1,
+      "difficulty": "hard",
+      "concept_tag": "inclined_plane",
+      "explanation": "a = g * sin(30 deg) = 10 * 0.5 = 5.0 m/s^2."
+    }
+  ],
+  "Thermodynamics": [
+    {
+      "text": "Which thermodynamic process occurs at constant temperature?",
+      "options": ["Adiabatic", "Isobaric", "Isothermal", "Isochoric"],
+      "correct_index": 2,
+      "difficulty": "easy",
+      "concept_tag": "thermodynamic_processes",
+      "explanation": "An isothermal process maintains constant temperature (Delta T = 0)."
+    },
+    {
+      "text": "If a system absorbs 500 J of heat and does 200 J of work, what is the change in internal energy?",
+      "options": ["200 J", "300 J", "500 J", "700 J"],
+      "correct_index": 1,
+      "difficulty": "easy",
+      "concept_tag": "first_law",
+      "explanation": "By the First Law, Delta U = Q - W = 500 - 200 = 300 J."
+    },
+    {
+      "text": "What is the work done by an ideal gas during an isochoric (constant volume) heating process?",
+      "options": ["Zero", "nR*Delta T", "P*Delta V", "Negative"],
+      "correct_index": 0,
+      "difficulty": "medium",
+      "concept_tag": "isochoric_work",
+      "explanation": "Since Delta V = 0, boundary work W = integral P dV = 0."
+    },
+    {
+      "text": "A Carnot engine operates between 600 K and 300 K. What is its maximum efficiency?",
+      "options": ["25%", "50%", "66.7%", "75%"],
+      "correct_index": 1,
+      "difficulty": "medium",
+      "concept_tag": "carnot_efficiency",
+      "explanation": "eta = 1 - T_cold / T_hot = 1 - 300 / 600 = 0.50 (50%)."
+    },
+    {
+      "text": "For a monatomic ideal gas, what is the ratio of specific heats gamma = Cp / Cv?",
+      "options": ["1.33", "1.40", "1.67", "2.00"],
+      "correct_index": 2,
+      "difficulty": "hard",
+      "concept_tag": "specific_heats",
+      "explanation": "For a monatomic gas, Cv = (3/2)R and Cp = (5/2)R, so gamma = 5/3 = 1.67."
+    }
+  ],
+  "Electrostatics": [
+    {
+      "text": "If the distance between two point charges is doubled, how does the electrostatic force change?",
+      "options": ["Doubles", "Halves", "Becomes one-fourth", "Becomes four times"],
+      "correct_index": 2,
+      "difficulty": "easy",
+      "concept_tag": "coulombs_law",
+      "explanation": "Coulomb's law scales as 1/r^2, so doubling r reduces force by a factor of 4."
+    },
+    {
+      "text": "What is the SI unit of electric potential?",
+      "options": ["Newton", "Coulomb", "Volt", "Farad"],
+      "correct_index": 2,
+      "difficulty": "easy",
+      "concept_tag": "electric_potential",
+      "explanation": "Electric potential is energy per unit charge (J/C), measured in Volts (V)."
+    },
+    {
+      "text": "Two capacitors of 4 uF and 4 uF are connected in series. What is the equivalent capacitance?",
+      "options": ["1 uF", "2 uF", "4 uF", "8 uF"],
+      "correct_index": 1,
+      "difficulty": "medium",
+      "concept_tag": "capacitors_series",
+      "explanation": "1/C_eq = 1/4 + 1/4 = 1/2, so C_eq = 2 uF."
+    },
+    {
+      "text": "According to Gauss's Law, electric flux through a closed surface depends on:",
+      "options": [
+        "Shape of the surface",
+        "Net charge enclosed",
+        "Charges outside the surface",
+        "Radius squared"
+      ],
+      "correct_index": 1,
+      "difficulty": "medium",
+      "concept_tag": "gauss_law",
+      "explanation": "Total flux Phi = Q_enclosed / epsilon_0 depends only on the net enclosed charge."
+    },
+    {
+      "text": "A 6 uF capacitor is charged to 10 V. How much electrostatic energy is stored in it?",
+      "options": ["30 uJ", "60 uJ", "300 uJ", "600 uJ"],
+      "correct_index": 2,
+      "difficulty": "hard",
+      "concept_tag": "capacitor_energy",
+      "explanation": "U = 0.5 * C * V^2 = 0.5 * 6 uF * 100 = 300 uJ."
+    }
+  ]
+}

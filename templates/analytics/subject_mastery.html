@@ -1,0 +1,108 @@
+{% extends "base.html" %}
+
+{% block title %}{{ subject.name }} Mastery — StudyPlanner{% endblock %}
+
+{% block content %}
+<div class="mb-4 flex items-center justify-between">
+  <a href="{% url 'curriculum:subject_detail' subject.id %}" class="text-sm font-medium text-slate-600 hover:text-slate-900">
+    &larr; Back to {{ subject.name }}
+  </a>
+  <form method="post" action="{% url 'quizzes:quiz_start' %}">
+    {% csrf_token %}
+    <input type="hidden" name="subject" value="{{ subject.id }}">
+    <input type="hidden" name="quiz_type" value="targeted">
+    <input type="hidden" name="length" value="10">
+    <button type="submit" class="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-700">
+      Start targeted quiz
+    </button>
+  </form>
+</div>
+
+<div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+  <h1 class="text-2xl font-semibold text-slate-900">{{ subject.name }} — Mastery &amp; Weak Topics</h1>
+  <p class="mt-1 text-sm text-slate-600">
+    Deterministic mastery tracking across all topics (minimum 3 attempts before flagging weak).
+  </p>
+
+  <div class="mt-6 grid gap-3 sm:grid-cols-4">
+    <div class="rounded-xl border border-red-200 bg-red-50 p-4">
+      <p class="text-xs font-semibold uppercase tracking-wide text-red-700">Weak</p>
+      <p class="mt-1 text-2xl font-bold text-red-900">{{ counts.weak }}</p>
+    </div>
+    <div class="rounded-xl border border-amber-200 bg-amber-50 p-4">
+      <p class="text-xs font-semibold uppercase tracking-wide text-amber-800">Developing</p>
+      <p class="mt-1 text-2xl font-bold text-amber-900">{{ counts.developing }}</p>
+    </div>
+    <div class="rounded-xl border border-emerald-200 bg-emerald-50 p-4">
+      <p class="text-xs font-semibold uppercase tracking-wide text-emerald-700">Strong</p>
+      <p class="mt-1 text-2xl font-bold text-emerald-900">{{ counts.strong }}</p>
+    </div>
+    <div class="rounded-xl border border-slate-200 bg-slate-50 p-4">
+      <p class="text-xs font-semibold uppercase tracking-wide text-slate-600">Needs Data / Unassessed</p>
+      <p class="mt-1 text-2xl font-bold text-slate-900">{{ counts.unclassified }}</p>
+    </div>
+  </div>
+</div>
+
+{% if weak_topics %}
+  <section class="mt-6 rounded-2xl border border-red-200 bg-white p-6 shadow-sm">
+    <h2 class="text-lg font-semibold text-slate-900">Detected Weak Topics &amp; Recurring Gaps</h2>
+    <ul class="mt-4 divide-y divide-slate-200">
+      {% for item in weak_topics %}
+        <li class="py-3.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="font-semibold text-slate-900">{{ item.topic_name }}</span>
+              <span class="rounded-full bg-red-100 px-2.5 py-0.5 text-xs font-semibold text-red-800">
+                {{ item.label_display }}
+              </span>
+              {% for gap in item.recurring_gaps %}
+                <span class="rounded-full bg-amber-100 px-2.5 py-0.5 text-xs font-semibold text-amber-900">
+                  Recurring gap: {{ gap }}
+                </span>
+              {% endfor %}
+            </div>
+            <span class="text-sm font-medium text-slate-700">
+              Mastery: {% if item.mastery is not None %}{% widthratio item.mastery 1 100 %}%{% else %}N/A{% endif %}
+              &middot; Confidence: {% widthratio item.confidence 1 100 %}%
+            </span>
+          </div>
+          <p class="mt-1 text-sm text-slate-700">{{ item.reason }}</p>
+        </li>
+      {% endfor %}
+    </ul>
+  </section>
+{% endif %}
+
+<section class="mt-6 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+  <h2 class="text-lg font-semibold text-slate-900">All Topics</h2>
+  {% if report %}
+    <div class="mt-4 space-y-3">
+      {% for item in report %}
+        <div class="rounded-xl border border-slate-200 p-4">
+          <div class="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="font-semibold text-slate-900">{{ item.topic_name }}</span>
+              {% if item.chapter %}
+                <span class="rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-medium text-slate-700">{{ item.chapter }}</span>
+              {% endif %}
+              <span class="rounded-full px-2.5 py-0.5 text-xs font-semibold {% if item.label == 'weak' %}bg-red-100 text-red-800{% elif item.label == 'developing' %}bg-amber-100 text-amber-900{% elif item.label == 'strong' %}bg-emerald-100 text-emerald-800{% else %}bg-slate-100 text-slate-700{% endif %}">
+                {{ item.label_display }}
+              </span>
+            </div>
+            <div class="text-xs font-medium text-slate-600">
+              Mastery: {% if item.mastery is not None %}{% widthratio item.mastery 1 100 %}%{% else %}Not assessed{% endif %}
+              &middot; Attempts: {{ item.attempts }}
+              &middot; Confidence: {% widthratio item.confidence 1 100 %}%
+              &middot; Weight: {{ item.weightage }}/10
+            </div>
+          </div>
+          <p class="mt-2 text-sm text-slate-700">{{ item.reason }}</p>
+        </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <p class="mt-4 text-sm text-slate-600">No topics found for this subject.</p>
+  {% endif %}
+</section>
+{% endblock %}

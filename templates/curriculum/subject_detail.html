@@ -1,0 +1,170 @@
+{% extends "base.html" %}
+
+{% block title %}{{ subject.name }} — StudyPlanner{% endblock %}
+
+{% block content %}
+<div class="mb-4">
+  <a href="{% url 'curriculum:subject_list' %}" class="text-sm font-medium text-slate-600 hover:text-slate-900">
+    &larr; All subjects
+  </a>
+</div>
+
+<div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+  <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+    <div>
+      <h1 class="text-2xl font-semibold text-slate-900">{{ subject.name }}</h1>
+      <p class="mt-1 text-sm text-slate-600">
+        {% if subject.exam_date %}
+          Exam date: <span class="font-medium text-slate-800">{{ subject.exam_date }}</span> ·
+        {% endif %}
+        {{ topics|length }} topic{{ topics|length|pluralize }}
+      </p>
+    </div>
+
+    <div class="flex items-center gap-2">
+      <form method="post" action="{% url 'quizzes:quiz_start' %}">
+        {% csrf_token %}
+        <input type="hidden" name="subject" value="{{ subject.id }}">
+        <input type="hidden" name="quiz_type" value="diagnostic">
+        <input type="hidden" name="length" value="10">
+        <button type="submit" class="rounded-lg bg-indigo-600 px-3 py-1.5 text-sm font-semibold text-white hover:bg-indigo-700">
+          Start diagnostic quiz
+        </button>
+      </form>
+      <a href="{% url 'analytics:subject_mastery' subject.id %}" class="rounded-lg border border-indigo-200 bg-indigo-50 px-3 py-1.5 text-sm font-medium text-indigo-700 hover:bg-indigo-100">
+        Weak topics &amp; mastery
+      </a>
+      <a href="{% url 'curriculum:subject_edit' subject.id %}" class="rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm font-medium text-slate-700 hover:bg-slate-50">
+        Edit subject
+      </a>
+      <form method="post" action="{% url 'curriculum:subject_delete' subject.id %}" onsubmit="return confirm('Delete {{ subject.name }} and all its topics?');">
+        {% csrf_token %}
+        <button type="submit" class="rounded-lg border border-red-200 bg-red-50 px-3 py-1.5 text-sm font-medium text-red-700 hover:bg-red-100">
+          Delete
+        </button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<div class="mt-6 grid gap-6 lg:grid-cols-3">
+  <section class="lg:col-span-2 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+    <h2 class="text-lg font-semibold text-slate-900">Syllabus Topics</h2>
+    {% if topics %}
+      <ul class="mt-4 divide-y divide-slate-200">
+        {% for topic in topics %}
+          <li class="flex flex-col gap-3 py-4 sm:flex-row sm:items-center sm:justify-between">
+            <div>
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="inline-flex h-6 w-6 items-center justify-center rounded-full bg-slate-100 text-xs font-semibold text-slate-700">
+                  {{ forloop.counter }}
+                </span>
+                <span class="font-medium text-slate-900">{{ topic.name }}</span>
+                {% if topic.chapter %}
+                  <span class="rounded-full bg-indigo-50 px-2.5 py-0.5 text-xs font-medium text-indigo-700">
+                    {{ topic.chapter }}
+                  </span>
+                {% endif %}
+                <span class="rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-medium text-slate-700">
+                  Weight {{ topic.weightage }}/10
+                </span>
+              </div>
+              {% if topic.prerequisites.all %}
+                <p class="mt-1 pl-8 text-xs text-slate-500">
+                  Prerequisites:
+                  {% for prereq in topic.prerequisites.all %}
+                    <span class="font-medium text-slate-700">{{ prereq.name }}</span>{% if not forloop.last %}, {% endif %}
+                  {% endfor %}
+                </p>
+              {% endif %}
+            </div>
+
+            <div class="flex items-center gap-1.5 pl-8 sm:pl-0">
+              {% if not forloop.first %}
+                <form method="post" action="{% url 'curriculum:topic_move' subject.id topic.id %}">
+                  {% csrf_token %}
+                  <input type="hidden" name="direction" value="up">
+                  <button type="submit" title="Move up" aria-label="Move {{ topic.name }} up" class="rounded border border-slate-300 px-2 py-1 text-xs text-slate-700 hover:bg-slate-50">&uarr;</button>
+                </form>
+              {% endif %}
+              {% if not forloop.last %}
+                <form method="post" action="{% url 'curriculum:topic_move' subject.id topic.id %}">
+                  {% csrf_token %}
+                  <input type="hidden" name="direction" value="down">
+                  <button type="submit" title="Move down" aria-label="Move {{ topic.name }} down" class="rounded border border-slate-300 px-2 py-1 text-xs text-slate-700 hover:bg-slate-50">&darr;</button>
+                </form>
+              {% endif %}
+              <a href="{% url 'curriculum:topic_edit' subject.id topic.id %}" class="rounded border border-slate-300 px-2.5 py-1 text-xs font-medium text-slate-700 hover:bg-slate-50">
+                Edit
+              </a>
+              <form method="post" action="{% url 'curriculum:topic_delete' subject.id topic.id %}">
+                {% csrf_token %}
+                <button type="submit" class="rounded border border-red-200 bg-red-50 px-2.5 py-1 text-xs font-medium text-red-700 hover:bg-red-100">
+                  Remove
+                </button>
+              </form>
+            </div>
+          </li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <p class="mt-4 text-sm text-slate-600">No topics added yet. Add topics one by one or paste a syllabus list on the right.</p>
+    {% endif %}
+  </section>
+
+  <aside class="space-y-6">
+    <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+      <h2 class="text-base font-semibold text-slate-900">Add a Topic</h2>
+      <form method="post" action="{% url 'curriculum:topic_create' subject.id %}" class="mt-4 space-y-3">
+        {% csrf_token %}
+        <div>
+          <label for="{{ topic_form.name.id_for_label }}" class="block text-sm font-medium text-slate-700">Topic name</label>
+          {{ topic_form.name }}
+        </div>
+        <div>
+          <label for="{{ topic_form.chapter.id_for_label }}" class="block text-sm font-medium text-slate-700">Chapter (optional)</label>
+          {{ topic_form.chapter }}
+        </div>
+        <div>
+          <label for="{{ topic_form.weightage.id_for_label }}" class="block text-sm font-medium text-slate-700">Exam weightage (1–10)</label>
+          {{ topic_form.weightage }}
+        </div>
+        {% if topics %}
+          <div>
+            <span class="block text-sm font-medium text-slate-700">Prerequisites</span>
+            <div class="mt-1 max-h-36 space-y-1 overflow-y-auto rounded-lg border border-slate-200 p-2 text-sm">
+              {{ topic_form.prerequisites }}
+            </div>
+          </div>
+        {% endif %}
+        <button type="submit" class="w-full rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-700">
+          Add topic
+        </button>
+      </form>
+    </div>
+
+    <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+      <h2 class="text-base font-semibold text-slate-900">Quick-Add Multiple Topics</h2>
+      <p class="mt-1 text-xs text-slate-600">Paste one topic per line to populate a syllabus fast.</p>
+      <form method="post" action="{% url 'curriculum:topic_bulk_create' subject.id %}" class="mt-4 space-y-3">
+        {% csrf_token %}
+        <div>
+          <label for="{{ bulk_form.chapter.id_for_label }}" class="block text-sm font-medium text-slate-700">Chapter (optional)</label>
+          {{ bulk_form.chapter }}
+        </div>
+        <div>
+          <label for="{{ bulk_form.weightage.id_for_label }}" class="block text-sm font-medium text-slate-700">Default weightage (1–10)</label>
+          {{ bulk_form.weightage }}
+        </div>
+        <div>
+          <label for="{{ bulk_form.topics_text.id_for_label }}" class="block text-sm font-medium text-slate-700">Topics (one per line)</label>
+          {{ bulk_form.topics_text }}
+        </div>
+        <button type="submit" class="w-full rounded-lg border border-indigo-600 bg-white px-4 py-2 text-sm font-semibold text-indigo-600 hover:bg-indigo-50">
+          Add all topics
+        </button>
+      </form>
+    </div>
+  </aside>
+</div>
+{% endblock %}

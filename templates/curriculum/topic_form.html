@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+
+{% block title %}Edit {{ topic.name }} — StudyPlanner{% endblock %}
+
+{% block content %}
+<div class="mx-auto max-w-lg">
+  <div class="mb-4">
+    <a href="{% url 'curriculum:subject_detail' subject.id %}" class="text-sm font-medium text-slate-600 hover:text-slate-900">
+      &larr; Back to {{ subject.name }}
+    </a>
+  </div>
+
+  <div class="rounded-2xl border border-slate-200 bg-white p-8 shadow-sm">
+    <h1 class="text-2xl font-semibold text-slate-900">Edit topic</h1>
+
+    {% if form.non_field_errors %}
+      <div class="mt-4 rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-700">
+        {{ form.non_field_errors }}
+      </div>
+    {% endif %}
+
+    <form method="post" class="mt-6 space-y-4">
+      {% csrf_token %}
+      <div>
+        <label for="{{ form.name.id_for_label }}" class="block text-sm font-medium text-slate-700">Topic name</label>
+        {{ form.name }}
+        {% if form.name.errors %}<p class="mt-1 text-xs text-red-600">{{ form.name.errors.0 }}</p>{% endif %}
+      </div>
+
+      <div>
+        <label for="{{ form.chapter.id_for_label }}" class="block text-sm font-medium text-slate-700">Chapter</label>
+        {{ form.chapter }}
+      </div>
+
+      <div>
+        <label for="{{ form.weightage.id_for_label }}" class="block text-sm font-medium text-slate-700">Exam weightage (1–10)</label>
+        {{ form.weightage }}
+        {% if form.weightage.errors %}<p class="mt-1 text-xs text-red-600">{{ form.weightage.errors.0 }}</p>{% endif %}
+      </div>
+
+      <div>
+        <span class="block text-sm font-medium text-slate-700">Prerequisites</span>
+        <div class="mt-1 max-h-48 space-y-1 overflow-y-auto rounded-lg border border-slate-200 p-3 text-sm">
+          {{ form.prerequisites }}
+        </div>
+        {% if form.prerequisites.errors %}<p class="mt-1 text-xs text-red-600">{{ form.prerequisites.errors.0 }}</p>{% endif %}
+      </div>
+
+      <button type="submit" class="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-700">
+        Save topic
+      </button>
+    </form>
+  </div>
+</div>
+{% endblock %}
